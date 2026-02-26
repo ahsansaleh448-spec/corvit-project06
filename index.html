@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Reading Room</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Smooth transition when theme changes */
+        body, button {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-white text-black min-h-screen flex items-center justify-center p-6">
+    
+    <div class="w-full max-w-2xl">
+        <!-- Header -->
+        <h1 class="text-4xl font-bold mb-6 text-center">📚 Digital Reading Room</h1>
+        
+        <!-- Content -->
+        <div class="mb-8 leading-relaxed text-lg">
+            <p class="mb-4">
+                This is a digital reading room where you can read books comfortably. Use the button below to control the lights and adjust the theme according to your preference.
+            </p>
+            <p class="mb-4">
+                When you turn off the lights, the colors will change to a dark theme. This is better for your eyes when you are reading at night or in low light conditions.
+            </p>
+            <p>
+                In JavaScript, we use <code class="bg-gray-200 px-2 py-1 rounded">classList.add()</code>, <code class="bg-gray-200 px-2 py-1 rounded">classList.remove()</code>, and conditional logic instead of directly manipulating CSS. This way, Tailwind classes handle the styling while JavaScript only manages the state and class manipulation.
+            </p>
+        </div>
+
+        <!-- Button -->
+        <div class="text-center">
+            <button 
+                id="lightButton"
+                class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95"
+            >
+                Turn Off Lights
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Step 1: State variable to track if lights are on or off
+        let isLightOn = true;
+
+        // Step 2: Select the button element from HTML
+        const button = document.getElementById("lightButton");
+
+        // Step 3: Add click event listener to the button
+        button.addEventListener("click", function() {
+            // Toggle the state variable
+            isLightOn = !isLightOn;
+
+            // If light is off, apply dark mode; otherwise apply light mode
+            if (!isLightOn) {
+                // Dark Mode - Lights are OFF
+                document.body.classList.add("bg-slate-900");
+                document.body.classList.add("text-white");
+                document.body.classList.remove("bg-white");
+                document.body.classList.remove("text-black");
+                button.innerText = "Turn On Lights";
+            } else {
+                // Light Mode - Lights are ON
+                document.body.classList.add("bg-white");
+                document.body.classList.add("text-black");
+                document.body.classList.remove("bg-slate-900");
+                document.body.classList.remove("text-white");
+                button.innerText = "Turn Off Lights";
+            }
+        });
+    </script>
+
+</body>
+</html>
